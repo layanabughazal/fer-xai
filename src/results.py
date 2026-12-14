@@ -1,5 +1,5 @@
-"""Collect every number the interim report needs from runs/ and write
-   runs/results.json (values for scripts/build_report.py) and a readable markdown summary (stdout).
+"""Collect every number reported in the interim report from runs/ and write
+   runs/results.json (all values) and a readable markdown summary (stdout).
    python -m src.results > runs/results.md
 
 All analysis sentences are generated from the measured numbers with fixed rules, so the
