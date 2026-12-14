@@ -1,7 +1,7 @@
 # Explainable Facial Expression Recognition with CNN and Grad-CAM
 
 **Course:** Computer Vision
-**Instructor:** Dr. Tariq Bdeir
+**Instructor:** Dr. Tareq Bdeir
 **Team:** Layan Abu Ghazal · Dana Shublaq · Layla
 
 We train a convolutional neural network (CNN) in PyTorch to classify 48 × 48 grayscale faces from **FER2013** into seven expressions (Angry, Disgust, Fear, Happy, Neutral, Sad, Surprise), and use **Grad-CAM** to show which parts of the face each prediction is based on. We also test whether these explanations can be trusted.
@@ -59,8 +59,7 @@ The remaining 26,911 images are split 90/10 (stratified, seed 42) into **24,219 
 **Locally:**
 ```bash
 pip install -r requirements.txt
-bash scripts/run_all.sh FER2013                    # train 4 models, evaluate, Grad-CAM, plots
-python scripts/build_report.py --repo <repo URL>   # fill the report with the results
+bash scripts/run_all.sh FER2013     # train 4 models, evaluate, Grad-CAM, plots, results summary
 ```
 The dataset is expected as `FER2013/train/<class>/` and `FER2013/test/<class>/`.
 
@@ -80,10 +79,9 @@ fer-xai/
 │   ├── gradcam.py       Grad-CAM and its checks
 │   ├── pick_best.py     chooses the best run by validation macro-F1
 │   ├── plots.py         training curves
-│   └── results.py       collects all results
+│   └── results.py       collects all results into runs/results.md
 ├── scripts/
-│   ├── run_all.sh       runs the whole pipeline
-│   └── build_report.py  fills the report
+│   └── run_all.sh       runs the whole pipeline
 ├── runs/                results, figures and training logs of each run
 ├── report/              interim report (PDF and Word)
 └── run_on_colab.ipynb   one-click run on Google Colab
@@ -96,3 +94,9 @@ fer-xai/
 - Seed 42 for Python, NumPy and PyTorch, deterministic cuDNN and a seeded data loader, so the same run gives the same results.
 - Every run saves its settings in `runs/<run>/config.json` and its training log in `log.csv` and `train_log.txt`.
 - The test images are used only by `evaluate.py` and `gradcam.py`, never for training, tuning or early stopping.
+
+## References
+
+- Goodfellow, I. et al. (2013). *Challenges in Representation Learning: A Report on Three Machine Learning Contests.* (FER2013)
+- Selvaraju, R. R. et al. (2017). *Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization.* ICCV.
+- Adebayo, J. et al. (2018). *Sanity Checks for Saliency Maps.* NeurIPS.
