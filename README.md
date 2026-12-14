@@ -95,8 +95,3 @@ fer-xai/
 - Every run saves its settings in `runs/<run>/config.json` and its training log in `log.csv` and `train_log.txt`.
 - The test images are used only by `evaluate.py` and `gradcam.py`, never for training, tuning or early stopping.
 
-## References
-
-- Goodfellow, I. et al. (2013). *Challenges in Representation Learning: A Report on Three Machine Learning Contests.* (FER2013)
-- Selvaraju, R. R. et al. (2017). *Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization.* ICCV.
-- Adebayo, J. et al. (2018). *Sanity Checks for Saliency Maps.* NeurIPS.
