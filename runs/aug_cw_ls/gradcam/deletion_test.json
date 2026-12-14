@@ -1,0 +1,17 @@
+{
+  "0.1": {
+    "mean_conf_drop_gradcam": 0.21070736646652222,
+    "mean_conf_drop_random": 0.15357965230941772,
+    "frac_images_gradcam_drops_more": 0.61451655626297
+  },
+  "0.2": {
+    "mean_conf_drop_gradcam": 0.3505914509296417,
+    "mean_conf_drop_random": 0.22979313135147095,
+    "frac_images_gradcam_drops_more": 0.723599910736084
+  },
+  "0.3": {
+    "mean_conf_drop_gradcam": 0.41230854392051697,
+    "mean_conf_drop_random": 0.2863718569278717,
+    "frac_images_gradcam_drops_more": 0.7722206711769104
+  }
+}

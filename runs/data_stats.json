@@ -1,0 +1,25 @@
+{
+  "train_raw": 28709,
+  "test_raw": 7178,
+  "removed_from_train": {
+    "leakage": 703,
+    "blank": 1,
+    "conflict": 73,
+    "duplicate": 1021
+  },
+  "removed_total": 1798,
+  "train_clean": 26911,
+  "train_clean_per_class": [
+    3776,
+    350,
+    3797,
+    7030,
+    4821,
+    4677,
+    2460
+  ],
+  "test_images_also_in_train": 568,
+  "test_duplicate_copies": 86,
+  "test_conflicting_label_groups": 4,
+  "test_blank_images": 1
+}

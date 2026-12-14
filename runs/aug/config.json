@@ -1,0 +1,14 @@
+{
+  "data": "/content/FER2013",
+  "tag": "aug",
+  "epochs": 40,
+  "batch_size": 128,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "augment": true,
+  "class_weights": false,
+  "label_smoothing": 0.0,
+  "patience": 10,
+  "workers": 2,
+  "seed": 42
+}

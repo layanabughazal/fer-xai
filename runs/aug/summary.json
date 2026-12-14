@@ -1,0 +1,13 @@
+{
+  "tag": "aug",
+  "epochs_run": 40,
+  "params": 1206439,
+  "train_size": 24219,
+  "val_size": 2692,
+  "best_epoch": 37,
+  "val_acc": 0.6404160475482912,
+  "val_macro_f1": 0.5202434857869085,
+  "train_acc": 0.6223626078698542,
+  "val_loss": 0.9717187709652474,
+  "class_weights": null
+}
