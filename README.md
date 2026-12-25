@@ -80,3 +80,102 @@ Same network and seed for every CNN run; each run adds **one** change. The final
 
 <div align="center">
 <img src="runs/aug_cw_ls_e60/xai/band_occlusion.png" width="70%">
+</div>
+
+---
+
+## 🎬 Demo
+
+A web app (photo upload or webcam) finds the face, predicts the expression and shows the Grad-CAM heat map. On Colab it gives a public link.
+
+<div align="center">
+<img src="runs/demo/demo_app.png" width="95%">
+<br><sub>The web app on a new photo (not from FER2013): detected face, Grad-CAM, prediction.</sub>
+<br><br>
+<img src="runs/demo/demo_examples.png" width="95%">
+<br><sub>Demo output on one test face per expression.</sub>
+</div>
+
+📄 Full reports: **`Milestone3_Final_Report.pdf`** and **`Milestone2_Interim_Report.pdf`**. All numbers, figures and training logs are in **`runs/`**.
+
+---
+
+## 🧹 Data cleaning
+
+FER2013 contains repeated and conflicting images, so before splitting we removed **1,798** images from the training folder:
+
+| Problem | Removed |
+|---|---:|
+| 🔁 Also in the test folder (data leakage) | 703 |
+| 📑 Exact duplicates (extra copies) | 1,021 |
+| ⚠️ Same image with different labels | 73 |
+| ⬜ Blank image | 1 |
+
+| Split | Images |
+|---|---:|
+| Training | 24,219 |
+| Validation | 2,692 |
+| Test (unchanged) | 7,178 |
+
+---
+
+## 🚀 How to run
+
+**Google Colab (recommended)**
+1. Open `run_on_colab.ipynb` in Colab.
+2. *Runtime → Change runtime type → **T4 GPU***.
+3. Run the cells in order: a 10-minute quick test, then the full run (about 1 hour 15 minutes), then the demo.
+
+**Locally**
+```bash
+pip install -r requirements.txt
+bash scripts/run_milestone3.sh FER2013     # train, evaluate, explain, robustness, demo examples
+python -m src.demo_app                     # web demo (photo or webcam)
+python -m src.predict --image face.jpg     # explain one image
+```
+The dataset is expected as `FER2013/train/<class>/` and `FER2013/test/<class>/`.
+
+---
+
+## 📁 Repository structure
+
+```
+fer-xai/
+├── milestone1/            Milestone 1 notebook (data exploration)
+├── src/
+│   ├── dedup.py           data cleaning (duplicates, leakage, conflicts)
+│   ├── data.py            loading, split, augmentation
+│   ├── model.py           compact CNN (EmotionCNN) and pretrained ResNet-18
+│   ├── train.py           training loop, logs, early stopping
+│   ├── evaluate.py        test metrics and confusion matrix
+│   ├── summary.py         collects all runs, picks our final CNN on validation
+│   ├── final_eval.py      final test evaluation, calibration, test-time flip
+│   ├── gradcam.py         Grad-CAM / Grad-CAM++ and example figures
+│   ├── xai_eval.py        deletion curves, sanity check, layer comparison
+│   ├── robustness.py      image changes and face-region masking
+│   ├── predict.py         demo on one image (face detection + Grad-CAM)
+│   ├── demo_app.py        web demo (upload a photo or use the webcam)
+│   └── pick_best.py, plots.py   helpers
+├── scripts/
+│   ├── run_all.sh         Milestone 2 pipeline
+│   └── run_milestone3.sh  Milestone 3 pipeline
+├── runs/                  results, figures and training logs of each run
+├── run_on_colab.ipynb     one-click run on Google Colab
+├── Milestone2_Interim_Report.pdf
+└── Milestone3_Final_Report.pdf
+```
+
+---
+
+## 🔁 Reproducibility
+
+> [!NOTE]
+> - Seed **42** for Python, NumPy and PyTorch, deterministic cuDNN and a seeded data loader → the same run gives the same results.
+> - Every run saves its settings in `runs/<run>/config.json` and its training log in `log.csv` and `train_log.txt`.
+> - The test images are used **only** for the final evaluation, never for training, tuning or early stopping.
+
+---
+
+## 📚 Reference
+
+Goodfellow, I. et al. (2013). *Challenges in Representation Learning: A Report on Three Machine Learning Contests.* ICONIP. (FER2013 dataset)
