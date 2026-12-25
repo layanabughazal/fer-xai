@@ -89,10 +89,14 @@ Same network and seed for every CNN run; each run adds **one** change. The final
 A web app (photo upload or webcam) finds the face, predicts the expression and shows the Grad-CAM heat map. On Colab it gives a public link.
 
 <div align="center">
+<img src="runs/demo/demo_app.png" width="95%">
+<br><sub>The web app on a new photo (not from FER2013): detected face, Grad-CAM, prediction.</sub>
+<br><br>
 <img src="runs/demo/demo_examples.png" width="95%">
+<br><sub>Demo output on one test face per expression.</sub>
 </div>
 
-📄 Full reports: **`Milestone3_Final_Report.pdf`** and **`Milestone2_Interim_Report.pdf`**. All numbers, figures and training logs are in **`runs/`**.
+📄 Full reports: **`Milestone3_Final_Report.pdf`** and **`Milestone2_Interim_Report.pdf`** · Slides: **`Milestone3_Presentation.pdf`**. All numbers, figures and training logs are in **`runs/`**.
 
 ---
 
@@ -158,7 +162,8 @@ fer-xai/
 ├── runs/                  results, figures and training logs of each run
 ├── run_on_colab.ipynb     one-click run on Google Colab
 ├── Milestone2_Interim_Report.pdf
-└── Milestone3_Final_Report.pdf
+├── Milestone3_Final_Report.pdf
+└── Milestone3_Presentation.pdf
 ```
 
 ---
