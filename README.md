@@ -8,7 +8,7 @@
 ![Dataset](https://img.shields.io/badge/Dataset-FER2013-6f42c1)
 ![XAI](https://img.shields.io/badge/XAI-Grad--CAM-2ea44f)
 
-**Computer Vision** · Dr. Tareq Bdeir
+**Computer Vision** · Dr. Tariq Bdair
 
 **Team:** Layan Abu Ghazal · Dana Shublaq · Layla
 
