@@ -1,0 +1,38 @@
+[
+  {
+    "true": "disgust",
+    "pred": "angry",
+    "rate": 0.2702702702702703,
+    "count": 30
+  },
+  {
+    "true": "fear",
+    "pred": "sad",
+    "rate": 0.2216796875,
+    "count": 227
+  },
+  {
+    "true": "sad",
+    "pred": "neutral",
+    "rate": 0.19807538091419408,
+    "count": 247
+  },
+  {
+    "true": "fear",
+    "pred": "neutral",
+    "rate": 0.16015625,
+    "count": 164
+  },
+  {
+    "true": "neutral",
+    "pred": "sad",
+    "rate": 0.15815085158150852,
+    "count": 195
+  },
+  {
+    "true": "angry",
+    "pred": "sad",
+    "rate": 0.15553235908141963,
+    "count": 149
+  }
+]

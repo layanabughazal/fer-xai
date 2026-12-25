@@ -1,0 +1,6 @@
+{
+  "images": 1000,
+  "valid_pairs": 867,
+  "mean_spearman_trained_vs_random": 0.16818530132722437,
+  "median_spearman_trained_vs_random": 0.1397081966778108
+}

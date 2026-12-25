@@ -1,0 +1,14 @@
+{
+  "gradcam_b4": {
+    "mean_spearman_trained_vs_random": 0.2948862358718535,
+    "n": 500
+  },
+  "gradcam_b3": {
+    "mean_spearman_trained_vs_random": 0.010872151113224319,
+    "n": 500
+  },
+  "gradcampp_b4": {
+    "mean_spearman_trained_vs_random": 0.19471963363819655,
+    "n": 500
+  }
+}

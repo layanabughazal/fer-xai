@@ -1,0 +1,28 @@
+device=cuda params=11,180,103 train=24219 val=2692
+class weights: {'angry': np.float32(0.77), 'disgust': np.float32(2.54), 'fear': np.float32(0.77), 'happy': np.float32(0.57), 'neutral': np.float32(0.69), 'sad': np.float32(0.7), 'surprise': np.float32(0.96)}
+ep 01 | train 1.905/0.333 | val 1.400/0.485 f1 0.393
+ep 02 | train 1.637/0.488 | val 1.206/0.568 f1 0.469
+ep 03 | train 1.514/0.552 | val 1.132/0.587 f1 0.512
+ep 04 | train 1.436/0.591 | val 1.086/0.616 f1 0.547
+ep 05 | train 1.384/0.614 | val 1.090/0.626 f1 0.557
+ep 06 | train 1.341/0.640 | val 1.060/0.636 f1 0.579
+ep 07 | train 1.306/0.656 | val 0.996/0.657 f1 0.598
+ep 08 | train 1.281/0.666 | val 1.045/0.632 f1 0.579
+ep 09 | train 1.237/0.688 | val 1.002/0.659 f1 0.590
+ep 10 | train 1.200/0.706 | val 0.994/0.667 f1 0.627
+ep 11 | train 1.167/0.721 | val 1.082/0.621 f1 0.563
+ep 12 | train 1.134/0.738 | val 0.984/0.673 f1 0.620
+ep 13 | train 1.093/0.758 | val 1.011/0.663 f1 0.613
+ep 14 | train 1.041/0.787 | val 0.982/0.675 f1 0.636
+ep 15 | train 1.001/0.805 | val 1.075/0.646 f1 0.605
+ep 16 | train 0.956/0.833 | val 1.065/0.650 f1 0.603
+ep 17 | train 0.910/0.853 | val 1.063/0.663 f1 0.618
+ep 18 | train 0.864/0.880 | val 1.067/0.669 f1 0.626
+ep 19 | train 0.818/0.902 | val 1.102/0.660 f1 0.614
+ep 20 | train 0.775/0.924 | val 1.101/0.651 f1 0.612
+ep 21 | train 0.739/0.944 | val 1.086/0.668 f1 0.635
+ep 22 | train 0.710/0.957 | val 1.083/0.668 f1 0.635
+ep 23 | train 0.689/0.966 | val 1.072/0.673 f1 0.631
+ep 24 | train 0.672/0.975 | val 1.074/0.674 f1 0.635
+early stopping
+best val macro-F1 = 0.6362 at epoch 14

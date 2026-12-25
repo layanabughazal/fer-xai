@@ -1,0 +1,10 @@
+{
+  "n_correct": 4695,
+  "n_wrong": 2483,
+  "mean_conf_correct": 0.6704080104827881,
+  "mean_conf_wrong": 0.466256320476532,
+  "share_wrong_below_0.5_conf": 0.6588804125785828,
+  "border_share_correct": 0.18781793117523193,
+  "border_share_wrong": 0.19436030089855194,
+  "border_area_share": 0.4375
+}

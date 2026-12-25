@@ -1,0 +1,18 @@
+{
+  "data": "/content/FER2013",
+  "tag": "aug_cw_ls_e60",
+  "epochs": 60,
+  "batch_size": 128,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "augment": true,
+  "class_weights": true,
+  "label_smoothing": 0.1,
+  "patience": 15,
+  "workers": 2,
+  "seed": 42,
+  "model": "cnn",
+  "no_pretrained": false,
+  "pretrained_loaded": false,
+  "n_params": 1206439
+}
