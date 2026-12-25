@@ -10,5 +10,9 @@
   "label_smoothing": 0.0,
   "patience": 10,
   "workers": 2,
-  "seed": 42
+  "seed": 42,
+  "model": "cnn",
+  "no_pretrained": false,
+  "pretrained_loaded": false,
+  "n_params": 1206439
 }

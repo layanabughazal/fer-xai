@@ -4,10 +4,10 @@
   "params": 1206439,
   "train_size": 24219,
   "val_size": 2692,
-  "best_epoch": 36,
-  "val_acc": 0.6400445765230312,
-  "val_macro_f1": 0.5448412244626677,
-  "train_acc": 0.7276931334902349,
-  "val_loss": 1.0762343746769127,
+  "best_epoch": 39,
+  "val_acc": 0.6478454680534919,
+  "val_macro_f1": 0.5367100464280111,
+  "train_acc": 0.7345472562863867,
+  "val_loss": 1.0693228243010182,
   "class_weights": null
 }
