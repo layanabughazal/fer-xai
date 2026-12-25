@@ -32,3 +32,26 @@ def predict(model, loader, dev, criterion=None):
 
 def summarize(y, p):
     return {"acc": float((y == p).mean()), "macro_f1": float(f1_score(y, p, average="macro"))}
+
+
+def load_run(tag, dev, runs="runs"):
+    """Rebuild the model of runs/<tag> from its config.json and load best.pt."""
+    import json, os
+    from .model import build_model
+    cfg = json.load(open(os.path.join(runs, tag, "config.json")))
+    model = build_model(cfg.get("model", "cnn"), pretrained=False).to(dev)
+    model.load_state_dict(torch.load(os.path.join(runs, tag, "best.pt"), map_location=dev))
+    model.eval()
+    return model, cfg
+
+
+@torch.no_grad()
+def logits_of(model, loader, dev, tta=False):
+    """All logits + labels for a loader. tta=True averages the logits of the image and its mirror."""
+    model.eval(); L, Y = [], []
+    for x, y in loader:
+        x = x.to(dev); out = model(x)
+        if tta:
+            out = (out + model(torch.flip(x, dims=[3]))) / 2
+        L.append(out.float().cpu()); Y.append(y)
+    return torch.cat(L), torch.cat(Y)

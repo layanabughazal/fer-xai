@@ -1,5 +1,5 @@
 """Training pipeline.  Example:
-python -m src.train --data FER2013 --tag aug_weighted --augment --class-weights --label-smoothing 0.1
+python -m src.train --data FER2013 --tag aug_cw_ls --augment --class-weights --label-smoothing 0.1
 """
 import argparse, csv, json, os, time
 import numpy as np
@@ -7,7 +7,7 @@ import torch
 import torch.nn as nn
 
 from .data import get_loaders, CLASSES
-from .model import EmotionCNN
+from .model import build_model
 from .utils import set_seed, device, predict, summarize
 
 
@@ -25,15 +25,18 @@ def main():
     ap.add_argument("--patience", type=int, default=10, help="early stopping on val macro-F1")
     ap.add_argument("--workers", type=int, default=0)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--model", default="cnn", choices=["cnn", "resnet18"], help="resnet18 = ImageNet-pretrained comparison")
+    ap.add_argument("--no-pretrained", action="store_true")
     a = ap.parse_args()
 
     set_seed(a.seed); dev = device()
     out = os.path.join("runs", a.tag); os.makedirs(out, exist_ok=True)
-    json.dump(vars(a), open(os.path.join(out, "config.json"), "w"), indent=2)
 
     tr, va, te, ytr = get_loaders(a.data, a.batch_size, a.augment, a.seed, a.workers)
-    model = EmotionCNN().to(dev)
+    model = build_model(a.model, pretrained=not a.no_pretrained).to(dev)
     n_params = sum(p.numel() for p in model.parameters())
+    cfg = dict(vars(a)); cfg["pretrained_loaded"] = bool(getattr(model, "pretrained_loaded", False)); cfg["n_params"] = n_params
+    json.dump(cfg, open(os.path.join(out, "config.json"), "w"), indent=2)
     print(f"device={dev} params={n_params:,} train={len(tr.dataset)} val={len(va.dataset)}")
 
     w = None

@@ -1,5 +1,5 @@
 """Evaluate best checkpoint on the held-out test folder.
-python -m src.evaluate --data FER2013 --tag aug_weighted
+python -m src.evaluate --data FER2013 --tag aug_cw_ls
 """
 import argparse, json, os
 import numpy as np
@@ -9,8 +9,7 @@ import matplotlib.pyplot as plt
 from sklearn.metrics import classification_report, confusion_matrix
 
 from .data import get_loaders, CLASSES
-from .model import EmotionCNN
-from .utils import device, predict, summarize
+from .utils import device, predict, summarize, load_run
 
 
 def main():
@@ -18,7 +17,7 @@ def main():
     ap.add_argument("--data", default="FER2013"); ap.add_argument("--tag", required=True)
     a = ap.parse_args(); dev = device(); out = os.path.join("runs", a.tag)
     _, _, te, _ = get_loaders(a.data, augment=False)
-    model = EmotionCNN().to(dev); model.load_state_dict(torch.load(os.path.join(out, "best.pt"), map_location=dev))
+    model, _ = load_run(a.tag, dev)
     y, p, _ = predict(model, te, dev)
     s = summarize(y, p); print(s)
     rep = classification_report(y, p, target_names=CLASSES, digits=3, output_dict=True, zero_division=0)

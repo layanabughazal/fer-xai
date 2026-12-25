@@ -1,4 +1,4 @@
-"""Training curves from runs/*/log.csv.   python -m src.plots runs/aug_weighted [runs/baseline ...]"""
+"""Training curves from runs/*/log.csv.   python -m src.plots runs/aug_cw_ls [runs/baseline_noaug ...]"""
 import sys, os
 import pandas as pd
 import matplotlib; matplotlib.use("Agg")

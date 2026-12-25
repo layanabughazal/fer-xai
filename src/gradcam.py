@@ -16,22 +16,25 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from .data import get_loaders, CLASSES
-from .model import EmotionCNN
-from .utils import device, set_seed
+from .model import build_model
+from .utils import device, set_seed, load_run
 
 
 class GradCAM:
-    """Hooks the target layer: the forward hook stores the activations A^k,
-    a tensor hook stores their gradients dy^c/dA^k during backward."""
+    """Grad-CAM (Selvaraju et al. 2017); with method="gradcam++" Grad-CAM++ (Chattopadhay et al. 2018).
+    A forward hook stores the activations A^k, a tensor hook stores their gradients dy^c/dA^k."""
 
-    def __init__(self, model, layer):
-        self.model, self.acts, self.grads = model, None, None
-        layer.register_forward_hook(self._fwd)
+    def __init__(self, model, layer, method="gradcam"):
+        self.model, self.method, self.acts, self.grads = model, method, None, None
+        self.handle = layer.register_forward_hook(self._fwd)
 
     def _fwd(self, m, i, o):
         self.acts = o
         if o.requires_grad:  # skipped under torch.no_grad() (deletion test)
             o.register_hook(lambda g: setattr(self, "grads", g))
+
+    def remove(self):
+        self.handle.remove()
 
     def __call__(self, x, target=None):
         """x: (B,1,48,48). Returns cam (B,48,48) in [0,1], predicted class, probabilities."""
@@ -40,8 +43,15 @@ class GradCAM:
         pred = logits.argmax(1)
         idx = pred if target is None else target
         logits.gather(1, idx[:, None]).sum().backward()
-        w = self.grads.mean((2, 3), keepdim=True)                  # alpha_k: channel importance
-        cam = F.relu((w * self.acts).sum(1, keepdim=True))          # weighted sum, keep positive evidence
+        g, A = self.grads, self.acts
+        if self.method == "gradcam++":
+            g2, g3 = g ** 2, g ** 3
+            denom = 2 * g2 + A.sum((2, 3), keepdim=True) * g3
+            alpha = g2 / torch.where(denom != 0, denom, torch.ones_like(denom))
+            w = (alpha * F.relu(g)).sum((2, 3), keepdim=True)
+        else:
+            w = g.mean((2, 3), keepdim=True)                         # alpha_k: channel importance
+        cam = F.relu((w * A).sum(1, keepdim=True))                    # weighted sum, keep positive evidence
         cam = F.interpolate(cam, size=x.shape[-2:], mode="bilinear", align_corners=False)[:, 0]
         mx = cam.amax((1, 2), keepdim=True); cam = cam / (mx + 1e-8)  # scale each map to [0, 1]
         return cam.detach(), pred.detach(), probs.detach()
@@ -96,7 +106,7 @@ def main():
     a = ap.parse_args(); dev = device(); set_seed(a.seed)
     out = os.path.join("runs", a.tag, "gradcam"); os.makedirs(out, exist_ok=True)
     _, _, te, _ = get_loaders(a.data, augment=False, seed=a.seed)
-    model = EmotionCNN().to(dev); model.load_state_dict(torch.load(os.path.join("runs", a.tag, "best.pt"), map_location=dev))
+    model, cfg = load_run(a.tag, dev)
     cam = GradCAM(model, model.gradcam_layer)
     X, Y, C, P, PR = collect(cam, te, dev)
     ok = (Y == P)
@@ -164,7 +174,7 @@ def main():
     n = min(a.sanity_n, len(X))
     sub = torch.from_numpy(np.random.RandomState(a.seed).choice(len(X), n, replace=False))  # random mix of classes
     Xs, Ps, Cs = X[sub], P[sub], C[sub]
-    rand_model = EmotionCNN().to(dev)  # fresh random weights (seeded above)
+    rand_model = build_model(cfg.get("model", "cnn"), pretrained=False).to(dev)  # fresh random weights (seeded above)
     rcam = GradCAM(rand_model, rand_model.gradcam_layer)
     Cr = []
     for i in range(0, n, 128):
