@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Full Milestone 2 pipeline. Run from the repo root:  bash scripts/run_all.sh FER2013
-# 4 ablation runs (each adds ONE change) -> test evaluation -> Grad-CAM on the best run -> plots -> results.md
+# 4 ablation runs (each adds ONE change) -> test evaluation -> Grad-CAM on the best run -> plots
 set -eo pipefail
 DATA=${1:-FER2013}
 W=${WORKERS:-2}
@@ -23,6 +23,4 @@ echo "best run (validation macro-F1): $BEST"
 echo $BEST > runs/best_run.txt
 python -m src.gradcam --data $DATA --tag $BEST
 python -m src.plots $(for t in $TAGS; do echo runs/$t; done)
-python -m src.results > runs/results.md
-echo "done -> runs/results.md"
-
+echo "done"
